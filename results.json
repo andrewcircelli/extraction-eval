@@ -1,0 +1,256 @@
+[
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 2143,
+    "output_tokens": 404,
+    "functions": [
+      {
+        "name": "AnthropicError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "APIError.__init__",
+        "parameters": [
+          "message",
+          "request",
+          "body"
+        ]
+      },
+      {
+        "name": "APIResponseValidationError.__init__",
+        "parameters": [
+          "response",
+          "body",
+          "message"
+        ]
+      },
+      {
+        "name": "APIWebhookValidationError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "APIStatusError.__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      },
+      {
+        "name": "APIConnectionError.__init__",
+        "parameters": [
+          "message",
+          "request"
+        ]
+      },
+      {
+        "name": "APITimeoutError.__init__",
+        "parameters": [
+          "request"
+        ]
+      },
+      {
+        "name": "RetryableError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "BadRequestError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "AuthenticationError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "PermissionDeniedError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "NotFoundError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "ConflictError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "RequestTooLargeError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "UnprocessableEntityError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "RateLimitError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "ServiceUnavailableError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "OverloadedError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "DeadlineExceededError.__init__",
+        "parameters": []
+      },
+      {
+        "name": "InternalServerError.__init__",
+        "parameters": []
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 2692,
+    "output_tokens": 210,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message: str",
+          "request: httpx.Request",
+          "*",
+          "body: object | None"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "response: httpx.Response",
+          "body: object | None",
+          "*",
+          "message: str | None = None"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message: str",
+          "*",
+          "response: httpx.Response",
+          "body: object | None"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "*",
+          "message: str = \"Connection error.\"",
+          "request: httpx.Request"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request: httpx.Request"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 2692,
+    "output_tokens": 386,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "response",
+          "body",
+          "message"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 1148,
+    "output_tokens": 20,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 1478,
+    "output_tokens": 188,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 1478,
+    "output_tokens": 211,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ]
+  }
+]
