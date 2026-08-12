@@ -80,10 +80,80 @@ def real_functions(filename: str) -> set:
                         a.arg
                         for a in node.args.args + node.args.kwonlyargs
                         if a.arg != "self"
-                    ),
+                    )
+                    + ((node.args.vararg.arg,) if node.args.vararg else ())
+                    + ((node.args.kwarg.arg,) if node.args.kwarg else ()),
                 )
             )
     return found
+
+
+def real_exceptions(filename: str) -> set:
+    source_text = _read_source(filename)
+    tree = ast.parse(source_text)
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Raise):
+            name = _exception_name(node.exc)
+            if name is not None:
+                found.add(name)
+    return found
+
+
+def _exception_name(exc) -> str | None:
+    match exc:
+        case ast.Call(func=ast.Name(id=name)):  # Raise ValueError
+            return name
+        case ast.Call(func=ast.Attribute(attr=name)):  # raise module.ValueError
+            return name
+        case ast.Name(id=name):
+            return name
+        case ast.Attribute(attr=name):
+            return name
+        case _:
+            None
+
+
+def real_configs(filename: str) -> set:
+    source_text = _read_source(filename)
+    tree = ast.parse(source_text)
+    found = set()
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            if (
+                isinstance(node.value, ast.Call)
+                and isinstance(node.value.func, ast.Name)
+                and node.value.func.id in {"TypeVar", "ParamSpec"}
+            ):
+                continue  # skip this assignment entirely, don't collect its target
+            for target in node.targets:
+                if isinstance(target, ast.Name) and not (
+                    target.id.startswith("__") and target.id.endswith("__")
+                ):
+                    found.add(target.id)
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = _config_name(node)
+            if name is not None:
+                found.add(name)
+    return found
+
+
+def _config_name(node) -> str | None:
+    match node:
+        case ast.Call(
+            func=ast.Attribute(value=ast.Name(id="os"), attr="getenv")
+        ):  # os.getenv(...)
+            return node.args[0].value
+        case ast.Call(
+            func=ast.Attribute(
+                value=ast.Attribute(value=ast.Name(id="os"), attr="environ"), attr="get"
+            )
+        ):  # os.environ.get(...)
+            return node.args[0].value
+        case _:
+            None
 
 
 # ---------------------------------------------------------------------------
@@ -108,6 +178,26 @@ def score_functions(record: dict) -> dict:
     }
 
 
+def score_exceptions(record: dict) -> dict:
+    actual = real_exceptions(record["file_name"])
+    claimed = {e for e in record["exceptions_raised"]}
+    return {
+        "matched": claimed & actual,
+        "fabricated": claimed - actual,
+        "missed": actual - claimed,
+    }
+
+
+def score_configs(record: dict) -> dict:
+    actual = real_configs(record["file_name"])
+    claimed = {e for e in record["config_reads"]}
+    return {
+        "matched": claimed & actual,
+        "fabricated": claimed - actual,
+        "missed": actual - claimed,
+    }
+
+
 # ---------------------------------------------------------------------------
 # GIVEN — run every saved record through your scorer.
 # ---------------------------------------------------------------------------
@@ -115,7 +205,11 @@ def score_functions(record: dict) -> dict:
 
 def run() -> None:
     for record in load_results():
-        result = score_functions(record)
+        result = {
+            "functions": score_functions(record),
+            "exceptions": score_exceptions(record),
+            "configs": score_configs(record),
+        }
         print(f"{record['model_name']:20} {record['file_name']:16} {result}")
 
 

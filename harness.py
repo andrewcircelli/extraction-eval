@@ -62,7 +62,7 @@ CORPUS_ROOT = Path(anthropic.__file__).parent.resolve()
 # schema below has to name accurately; _constants.py is small enough to
 # sanity-check a first run against by eye before trusting the harness on
 # something bigger.
-TARGET_FILES = ["_exceptions.py", "_constants.py"]
+TARGET_FILES = ["_exceptions.py", "_constants.py", "_response.py"]
 
 # Comparing within the Anthropic family, not across providers -- swapping
 # the model string is the point (per the cadence doc: "C-4 compares models
@@ -207,7 +207,7 @@ def extract(model: str, filename: str) -> dict:
 
     response = client.messages.parse(
         model=model,
-        max_tokens=2000,
+        max_tokens=8000,
         system=SYSTEM,
         messages=[{"role": "user", "content": source_text}],
         output_format=ExtractionContent,  # parse expects a BaseModel class

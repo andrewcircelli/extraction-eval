@@ -1,5 +1,37 @@
 # C-4 s1 — findings from the first real runs
 
+## TL;DR
+
+Compared `claude-haiku-4-5`, `claude-sonnet-5`, and `claude-opus-5`
+extracting structured data (functions, exceptions, config reads) from two
+real Anthropic SDK source files, judged by eye — no independent checker
+existed yet at this point (that's what s2 builds). Two real,
+model-attributable disagreements surfaced:
+
+- **Config reads on `_constants.py`**: haiku=0, sonnet=0, opus=10 — a
+  genuine prompt ambiguity (was config scoped to "what a function reads,"
+  leaving a file with zero functions but real constants ambiguous?).
+  Clarifying the prompt to make config reads explicitly file-level fixed
+  it instantly: sonnet converged to opus's exact 10-item answer. **Haiku
+  did not move.**
+- **Functions on `_exceptions.py`**: haiku=20, sonnet=opus=5 — haiku
+  reporting one entry per exception class, including inherited `__init__`s
+  never actually defined in that class's own body. The identical category
+  of prompt fix ("literal `def` only, not inherited") that worked for
+  sonnet's config reads had **zero effect** on haiku here.
+
+The same category of fix producing two different outcomes on the same
+model, in the same run, is the actual finding — not every gap is
+prompt-fixable, and chasing this one further with more prompt tuning
+risked manufacturing agreement instead of surfacing what was really
+happening. Settled with certainty in s2 via an independent, AST-based
+checker instead of by eye — see `s2-findings.md`. Both gaps recur there
+and both are confirmed real, not scorer artifacts — though getting to a
+trustworthy verdict on either one first required fixing several unrelated
+bugs in the checker itself.
+
+## Background
+
 Two real, model-attributable gaps surfaced from running the harness against
 `_exceptions.py` and `_constants.py` across `claude-haiku-4-5`,
 `claude-sonnet-5`, and `claude-opus-5`. One turned out to be a prompt bug.

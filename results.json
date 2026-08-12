@@ -101,7 +101,7 @@
     "file_name": "_exceptions.py",
     "model_name": "claude-opus-5",
     "input_tokens": 2738,
-    "output_tokens": 254,
+    "output_tokens": 334,
     "functions": [
       {
         "name": "__init__",
@@ -177,7 +177,7 @@
     "file_name": "_constants.py",
     "model_name": "claude-opus-5",
     "input_tokens": 1524,
-    "output_tokens": 205,
+    "output_tokens": 198,
     "functions": [],
     "exceptions_raised": [],
     "config_reads": [
@@ -192,5 +192,808 @@
       "AI_PROMPT",
       "MODEL_NONSTREAMING_TOKENS"
     ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 9227,
+    "output_tokens": 724,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "RuntimeError",
+      "ValueError",
+      "Exception",
+      "APIResponseValidationError",
+      "httpx.StreamConsumed",
+      "StreamAlreadyConsumed",
+      "MissingStreamClassError"
+    ],
+    "config_reads": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 12079,
+    "output_tokens": 5160,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "headers",
+        "parameters": []
+      },
+      {
+        "name": "http_request",
+        "parameters": []
+      },
+      {
+        "name": "status_code",
+        "parameters": []
+      },
+      {
+        "name": "url",
+        "parameters": []
+      },
+      {
+        "name": "method",
+        "parameters": []
+      },
+      {
+        "name": "http_version",
+        "parameters": []
+      },
+      {
+        "name": "elapsed",
+        "parameters": []
+      },
+      {
+        "name": "is_closed",
+        "parameters": []
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "api_request"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 12079,
+    "output_tokens": 2527,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "headers",
+        "parameters": []
+      },
+      {
+        "name": "http_request",
+        "parameters": []
+      },
+      {
+        "name": "status_code",
+        "parameters": []
+      },
+      {
+        "name": "url",
+        "parameters": []
+      },
+      {
+        "name": "method",
+        "parameters": []
+      },
+      {
+        "name": "http_version",
+        "parameters": []
+      },
+      {
+        "name": "elapsed",
+        "parameters": []
+      },
+      {
+        "name": "is_closed",
+        "parameters": []
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "api_request"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": []
   }
 ]
