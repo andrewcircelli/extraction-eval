@@ -1,7 +1,7 @@
 """C-4 s2 — the deterministic scorer. (1 of however many files this becomes;
 functions only for now, exceptions and config_reads follow once this works.)
 
-THE THESIS, still in front of this file: at the day job, an extraction step
+THE THESIS, still in front of this file: at work, an extraction step
 checked its own work -- the same model marked its own checklist. This file
 is the independent, source-anchored check that replaces that self-check.
 No LLM in this file, anywhere. If a check here needs a model to resolve,

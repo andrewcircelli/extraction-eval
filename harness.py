@@ -1,6 +1,6 @@
 """C-4 s1 — the extraction harness. (1 of however many files this becomes.)
 
-THE THESIS, kept in front of this file on purpose: at the day job, an
+THE THESIS, kept in front of this file on purpose: at work, an
 extraction step checked its own work -- the same model that produced a
 record marked its own checklist. That catches carelessness, not blindness:
 a model that never noticed a field in the source won't notice it's missing
@@ -14,7 +14,7 @@ SPEC for this session:
 
   1. Given a source file from the corpus, extract a structured record:
      every function's signature, every exception type it raises, every
-     config/env value it reads. Same three categories the day-job pipeline
+     config/env value it reads. Same three categories the pipeline at work
      extracts (branch logic/failure modes/config flags), same idea, applied
      to public Python source instead of legacy voice-app source.
   2. The output shape must be IDENTICAL across every model compared, or
@@ -138,7 +138,7 @@ class ExtractionRecord(BaseModel):
 # TODO 2 — the prompt.
 #
 # The model sees the raw source and nothing else -- no tools, no search.
-# One shot, same as the actual day-job extraction step. What does the
+# One shot, same as the actual extraction step at work. What does the
 # instruction need to say to get consistent, honest extraction rather than
 # a model padding out fields it isn't sure about? (Consider: what happens
 # to a file with zero exceptions raised -- does the model invent one rather
