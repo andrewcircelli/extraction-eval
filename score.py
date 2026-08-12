@@ -1,0 +1,123 @@
+"""C-4 s2 — the deterministic scorer. (1 of however many files this becomes;
+functions only for now, exceptions and config_reads follow once this works.)
+
+THE THESIS, still in front of this file: at the day job, an extraction step
+checked its own work -- the same model marked its own checklist. This file
+is the independent, source-anchored check that replaces that self-check.
+No LLM in this file, anywhere. If a check here needs a model to resolve,
+it isn't a deterministic check -- it belongs in s3.
+
+SPEC for this session (functions only):
+
+  1. For one saved ExtractionRecord, compute the REAL set of functions
+     defined in that record's source file -- via ast, not by trusting the
+     record. Same rule the prompt enforces: a literal `def` in the file,
+     not an inherited method.
+  2. Compare the record's claimed functions against that real set. A claim
+     that's actually there is a match. A claim that isn't is a fabrication.
+     A real function the record never mentioned is a miss.
+  3. Do this for every record in results.json, and report it per record --
+     not just a single aggregate number that hides which model did what.
+
+WHAT'S GIVEN: loading results.json, re-using harness.py's corpus resolution
+so this file doesn't re-implement how to find a source file, and the
+top-level loop that runs your scorer over every saved record.
+
+WHAT YOU WRITE: the AST walk that gets the real function set, and the
+compare step that turns two sets into matched/fabricated/missed.
+"""
+
+import ast
+import json
+from pathlib import Path
+
+from harness import _read_source
+
+RESULTS_PATH = Path("results.json")
+
+
+def load_results() -> list[dict]:
+    return json.loads(RESULTS_PATH.read_text())
+
+
+# ---------------------------------------------------------------------------
+# TODO 1 — real functions from the source file.
+#
+# Same AST walk from the example a minute ago, extended:
+#   - `self` needs to be dropped from parameters, same as the extraction
+#     schema already does -- otherwise every method will spuriously
+#     "fabricate" a parameter the record was told to omit.
+#   - The prompt's own rule: only functions with a literal `def` in this
+#     file's text. ast.walk() only ever sees what's literally written --
+#     it has no concept of inheritance at all, so this one is actually
+#     free. Confirm that for yourself once you've written it: run it
+#     against _exceptions.py and check whether BadRequestError shows up.
+#   - What should this function return -- and does it need to match the
+#     shape you're about to compare it against in TODO 2? A set of names
+#     alone is the simplest thing that could work. A set of (name,
+#     tuple(params)) pairs is more rigorous -- checks the full signature,
+#     not just that the name was mentioned. Your call, but decide before
+#     TODO 2, since whatever you return here is exactly what gets diffed.
+# ---------------------------------------------------------------------------
+
+
+# Known simplification: methods are keyed on (name, params) alone, with no
+# class context, since ast.walk() flattens the tree and FunctionRecord never
+# captured a class name either. Two different classes with an identically
+# shaped method would collapse into one set entry. Acceptable for this
+# exercise's scope; a production checker would need qualified names to
+# resolve it safely.
+def real_functions(filename: str) -> set:
+    source_text = _read_source(filename)
+    tree = ast.parse(source_text)
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            found.add(
+                (
+                    node.name,
+                    tuple(
+                        a.arg
+                        for a in node.args.args + node.args.kwonlyargs
+                        if a.arg != "self"
+                    ),
+                )
+            )
+    return found
+
+
+# ---------------------------------------------------------------------------
+# TODO 2 — score one record's functions claim.
+#
+# matched / fabricated / missed, the same three set operations from the
+# example. `record["functions"]` is a list of {"name": ..., "parameters":
+# [...]} dicts -- if TODO 1 returned bare names, you'll need to reduce the
+# claimed side to match; if it returned (name, params) pairs, the claimed
+# side needs the same shape, tuple(...) included since lists aren't
+# hashable and can't go in a set.
+# ---------------------------------------------------------------------------
+
+
+def score_functions(record: dict) -> dict:
+    actual = real_functions(record["file_name"])
+    claimed = {(f["name"], tuple(f["parameters"])) for f in record["functions"]}
+    return {
+        "matched": claimed & actual,
+        "fabricated": claimed - actual,
+        "missed": actual - claimed,
+    }
+
+
+# ---------------------------------------------------------------------------
+# GIVEN — run every saved record through your scorer.
+# ---------------------------------------------------------------------------
+
+
+def run() -> None:
+    for record in load_results():
+        result = score_functions(record)
+        print(f"{record['model_name']:20} {record['file_name']:16} {result}")
+
+
+if __name__ == "__main__":
+    run()

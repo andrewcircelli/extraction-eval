@@ -46,7 +46,7 @@ from anthropic import Anthropic
 from dotenv import load_dotenv
 from langsmith import get_current_run_tree, traceable
 from langsmith.wrappers import wrap_anthropic
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 load_dotenv(override=True)
 client = wrap_anthropic(Anthropic())
@@ -104,8 +104,10 @@ def _read_source(filename: str) -> str:
 
 
 class FunctionRecord(BaseModel):
-    name: str
-    parameters: list[str]
+    name: str = Field(description="bare function name only, no class qualifier")
+    parameters: list[str] = Field(
+        description="bare parameter names only, no type annotations, defaults, or *"
+    )
 
 
 #   try:

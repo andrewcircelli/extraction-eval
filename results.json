@@ -2,15 +2,11 @@
   {
     "file_name": "_exceptions.py",
     "model_name": "claude-haiku-4-5",
-    "input_tokens": 2143,
-    "output_tokens": 404,
+    "input_tokens": 2178,
+    "output_tokens": 124,
     "functions": [
       {
-        "name": "AnthropicError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "APIError.__init__",
+        "name": "__init__",
         "parameters": [
           "message",
           "request",
@@ -18,7 +14,7 @@
         ]
       },
       {
-        "name": "APIResponseValidationError.__init__",
+        "name": "__init__",
         "parameters": [
           "response",
           "body",
@@ -26,11 +22,11 @@
         ]
       },
       {
-        "name": "APIWebhookValidationError.__init__",
+        "name": "__init__",
         "parameters": []
       },
       {
-        "name": "APIStatusError.__init__",
+        "name": "__init__",
         "parameters": [
           "message",
           "response",
@@ -38,69 +34,17 @@
         ]
       },
       {
-        "name": "APIConnectionError.__init__",
+        "name": "__init__",
         "parameters": [
           "message",
           "request"
         ]
       },
       {
-        "name": "APITimeoutError.__init__",
+        "name": "__init__",
         "parameters": [
           "request"
         ]
-      },
-      {
-        "name": "RetryableError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "BadRequestError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "AuthenticationError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "PermissionDeniedError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "NotFoundError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "ConflictError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "RequestTooLargeError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "UnprocessableEntityError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "RateLimitError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "ServiceUnavailableError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "OverloadedError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "DeadlineExceededError.__init__",
-        "parameters": []
-      },
-      {
-        "name": "InternalServerError.__init__",
-        "parameters": []
       }
     ],
     "exceptions_raised": [],
@@ -109,48 +53,44 @@
   {
     "file_name": "_exceptions.py",
     "model_name": "claude-sonnet-5",
-    "input_tokens": 2692,
-    "output_tokens": 210,
+    "input_tokens": 2738,
+    "output_tokens": 133,
     "functions": [
       {
         "name": "__init__",
         "parameters": [
-          "message: str",
-          "request: httpx.Request",
-          "*",
-          "body: object | None"
+          "message",
+          "request",
+          "body"
         ]
       },
       {
         "name": "__init__",
         "parameters": [
-          "response: httpx.Response",
-          "body: object | None",
-          "*",
-          "message: str | None = None"
+          "response",
+          "body",
+          "message"
         ]
       },
       {
         "name": "__init__",
         "parameters": [
-          "message: str",
-          "*",
-          "response: httpx.Response",
-          "body: object | None"
+          "message",
+          "response",
+          "body"
         ]
       },
       {
         "name": "__init__",
         "parameters": [
-          "*",
-          "message: str = \"Connection error.\"",
-          "request: httpx.Request"
+          "message",
+          "request"
         ]
       },
       {
         "name": "__init__",
         "parameters": [
-          "request: httpx.Request"
+          "request"
         ]
       }
     ],
@@ -160,8 +100,8 @@
   {
     "file_name": "_exceptions.py",
     "model_name": "claude-opus-5",
-    "input_tokens": 2692,
-    "output_tokens": 386,
+    "input_tokens": 2738,
+    "output_tokens": 254,
     "functions": [
       {
         "name": "__init__",
@@ -207,7 +147,7 @@
   {
     "file_name": "_constants.py",
     "model_name": "claude-haiku-4-5",
-    "input_tokens": 1148,
+    "input_tokens": 1183,
     "output_tokens": 20,
     "functions": [],
     "exceptions_raised": [],
@@ -216,7 +156,7 @@
   {
     "file_name": "_constants.py",
     "model_name": "claude-sonnet-5",
-    "input_tokens": 1478,
+    "input_tokens": 1524,
     "output_tokens": 188,
     "functions": [],
     "exceptions_raised": [],
@@ -236,8 +176,8 @@
   {
     "file_name": "_constants.py",
     "model_name": "claude-opus-5",
-    "input_tokens": 1478,
-    "output_tokens": 211,
+    "input_tokens": 1524,
+    "output_tokens": 205,
     "functions": [],
     "exceptions_raised": [],
     "config_reads": [
