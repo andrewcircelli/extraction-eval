@@ -35,6 +35,11 @@ from harness import _read_source
 
 RESULTS_PATH = Path("results.json")
 
+# Anthropic pricing per 1M tokens, for the cost line
+PRICE_IN_HAIKU, PRICE_OUT_HAIKU = 1.00, 5.00
+PRICE_IN_SONNET, PRICE_OUT_SONNET = 2.00, 10.00
+PRICE_IN_OPUS, PRICE_OUT_OPUS = 5.00, 25.00
+
 
 def load_results() -> list[dict]:
     return json.loads(RESULTS_PATH.read_text())
@@ -204,6 +209,7 @@ def score_configs(record: dict) -> dict:
 
 
 def run() -> None:
+    cost_by_model: dict[str, float] = {}
     for record in load_results():
         result = {
             "functions": score_functions(record),
@@ -211,6 +217,32 @@ def run() -> None:
             "configs": score_configs(record),
         }
         print(f"{record['model_name']:20} {record['file_name']:16} {result}")
+        cost = _run_cost(
+            record["model_name"], record["input_tokens"], record["output_tokens"]
+        )
+        model = record["model_name"]
+        cost_by_model[model] = cost_by_model.get(model, 0.0) + cost
+    for model, total in cost_by_model.items():
+        print(f"{model:20} total cost ~ ${total:.3f}")
+
+
+def _run_cost(model, input_tokens, output_tokens) -> float | None:
+    match model:
+        case "claude-haiku-4-5":
+            return (
+                input_tokens * PRICE_IN_HAIKU / 1e6
+                + output_tokens * PRICE_OUT_HAIKU / 1e6
+            )
+        case "claude-sonnet-5":
+            return (
+                input_tokens * PRICE_IN_SONNET / 1e6
+                + output_tokens * PRICE_OUT_SONNET / 1e6
+            )
+        case "claude-opus-5":
+            return (
+                input_tokens * PRICE_IN_OPUS / 1e6
+                + output_tokens * PRICE_OUT_OPUS / 1e6
+            )
 
 
 if __name__ == "__main__":
