@@ -1,0 +1,2901 @@
+[
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10976,
+    "output_tokens": 20,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 1207,
+    "output_tokens": 41,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14331,
+    "output_tokens": 371,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "response",
+          "body",
+          "message"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 1514,
+    "output_tokens": 51,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14331,
+    "output_tokens": 263,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "response",
+          "body",
+          "message"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "request"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 1514,
+    "output_tokens": 82,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-exceptions-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10976,
+    "output_tokens": 20,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-constants-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 1360,
+    "output_tokens": 107,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ],
+    "task_id": "all-constants-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        120,
+        121
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14329,
+    "output_tokens": 727,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ],
+    "task_id": "all-constants-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 1763,
+    "output_tokens": 29,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "all-constants-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        120,
+        121
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14329,
+    "output_tokens": 374,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ],
+    "task_id": "all-constants-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 1763,
+    "output_tokens": 393,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "RAW_RESPONSE_HEADER",
+      "OVERRIDE_CAST_TO_HEADER",
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY",
+      "HUMAN_PROMPT",
+      "AI_PROMPT",
+      "MODEL_NONSTREAMING_TOKENS"
+    ],
+    "task_id": "all-constants-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        25,
+        26
+      ],
+      [
+        "_exceptions.py",
+        120,
+        121
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10976,
+    "output_tokens": 989,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "headers",
+        "parameters": []
+      },
+      {
+        "name": "http_request",
+        "parameters": []
+      },
+      {
+        "name": "status_code",
+        "parameters": []
+      },
+      {
+        "name": "url",
+        "parameters": []
+      },
+      {
+        "name": "method",
+        "parameters": []
+      },
+      {
+        "name": "http_version",
+        "parameters": []
+      },
+      {
+        "name": "elapsed",
+        "parameters": []
+      },
+      {
+        "name": "is_closed",
+        "parameters": []
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "api_request"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "RuntimeError",
+      "ValueError",
+      "Exception",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 2458,
+    "output_tokens": 222,
+    "functions": [
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "parse",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14328,
+    "output_tokens": 4377,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "headers",
+        "parameters": []
+      },
+      {
+        "name": "http_request",
+        "parameters": []
+      },
+      {
+        "name": "status_code",
+        "parameters": []
+      },
+      {
+        "name": "url",
+        "parameters": []
+      },
+      {
+        "name": "method",
+        "parameters": []
+      },
+      {
+        "name": "http_version",
+        "parameters": []
+      },
+      {
+        "name": "elapsed",
+        "parameters": []
+      },
+      {
+        "name": "is_closed",
+        "parameters": []
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "parse",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "parse",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "api_request"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "ValueError",
+      "RuntimeError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 3166,
+    "output_tokens": 662,
+    "functions": [
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "parse",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14328,
+    "output_tokens": 1915,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "raw",
+          "cast_to",
+          "client",
+          "stream",
+          "stream_cls",
+          "options",
+          "retries_taken"
+        ]
+      },
+      {
+        "name": "headers",
+        "parameters": []
+      },
+      {
+        "name": "http_request",
+        "parameters": []
+      },
+      {
+        "name": "status_code",
+        "parameters": []
+      },
+      {
+        "name": "url",
+        "parameters": []
+      },
+      {
+        "name": "method",
+        "parameters": []
+      },
+      {
+        "name": "http_version",
+        "parameters": []
+      },
+      {
+        "name": "elapsed",
+        "parameters": []
+      },
+      {
+        "name": "is_closed",
+        "parameters": []
+      },
+      {
+        "name": "__repr__",
+        "parameters": []
+      },
+      {
+        "name": "_parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "write_to_file",
+        "parameters": [
+          "file"
+        ]
+      },
+      {
+        "name": "stream_to_file",
+        "parameters": [
+          "file",
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "api_request"
+        ]
+      },
+      {
+        "name": "__aenter__",
+        "parameters": []
+      },
+      {
+        "name": "__aexit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      },
+      {
+        "name": "to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "wrapped",
+        "parameters": [
+          "args",
+          "kwargs"
+        ]
+      },
+      {
+        "name": "async_to_streamed_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_streamed_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "async_to_raw_response_wrapper",
+        "parameters": [
+          "func"
+        ]
+      },
+      {
+        "name": "to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "async_to_custom_raw_response_wrapper",
+        "parameters": [
+          "func",
+          "response_cls"
+        ]
+      },
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 3166,
+    "output_tokens": 537,
+    "functions": [
+      {
+        "name": "request_id",
+        "parameters": []
+      },
+      {
+        "name": "parse",
+        "parameters": [
+          "to"
+        ]
+      },
+      {
+        "name": "read",
+        "parameters": []
+      },
+      {
+        "name": "text",
+        "parameters": []
+      },
+      {
+        "name": "json",
+        "parameters": []
+      },
+      {
+        "name": "close",
+        "parameters": []
+      },
+      {
+        "name": "iter_bytes",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_text",
+        "parameters": [
+          "chunk_size"
+        ]
+      },
+      {
+        "name": "iter_lines",
+        "parameters": []
+      },
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "all-response-file",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ],
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10967,
+    "output_tokens": 53,
+    "functions": [],
+    "exceptions_raised": [
+      "MissingStreamClassError",
+      "TypeError",
+      "ValueError",
+      "RuntimeError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 5350,
+    "output_tokens": 29,
+    "functions": [],
+    "exceptions_raised": [
+      "TypeError",
+      "RuntimeError",
+      "ValueError"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14324,
+    "output_tokens": 458,
+    "functions": [],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 6675,
+    "output_tokens": 467,
+    "functions": [],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "ValueError",
+      "RuntimeError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14324,
+    "output_tokens": 312,
+    "functions": [],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 6675,
+    "output_tokens": 174,
+    "functions": [],
+    "exceptions_raised": [
+      "TypeError",
+      "MissingStreamClassError",
+      "RuntimeError",
+      "ValueError",
+      "APIResponseValidationError",
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "parse-exceptions",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        3,
+        22
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10970,
+    "output_tokens": 28,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 3172,
+    "output_tokens": 28,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        601,
+        605
+      ],
+      [
+        "_response.py",
+        608,
+        639
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14324,
+    "output_tokens": 117,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 3940,
+    "output_tokens": 42,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        601,
+        605
+      ],
+      [
+        "_response.py",
+        608,
+        639
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14324,
+    "output_tokens": 117,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 3940,
+    "output_tokens": 42,
+    "functions": [],
+    "exceptions_raised": [
+      "StreamAlreadyConsumed"
+    ],
+    "config_reads": [],
+    "task_id": "already-consumed",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_response.py",
+        301,
+        407
+      ],
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        601,
+        605
+      ],
+      [
+        "_response.py",
+        608,
+        639
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10967,
+    "output_tokens": 53,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 1433,
+    "output_tokens": 53,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        91,
+        96
+      ],
+      [
+        "_exceptions.py",
+        99,
+        105
+      ],
+      [
+        "_exceptions.py",
+        140,
+        141
+      ],
+      [
+        "_exceptions.py",
+        148,
+        149
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14320,
+    "output_tokens": 220,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 1849,
+    "output_tokens": 111,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "DEFAULT_CONNECTION_LIMITS",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        91,
+        96
+      ],
+      [
+        "_exceptions.py",
+        99,
+        105
+      ],
+      [
+        "_exceptions.py",
+        140,
+        141
+      ],
+      [
+        "_exceptions.py",
+        148,
+        149
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14320,
+    "output_tokens": 354,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_constants.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 1849,
+    "output_tokens": 243,
+    "functions": [],
+    "exceptions_raised": [],
+    "config_reads": [
+      "DEFAULT_TIMEOUT",
+      "DEFAULT_MAX_RETRIES",
+      "INITIAL_RETRY_DELAY",
+      "MAX_RETRY_DELAY"
+    ],
+    "task_id": "retry-timeout-config",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        91,
+        96
+      ],
+      [
+        "_exceptions.py",
+        99,
+        105
+      ],
+      [
+        "_exceptions.py",
+        140,
+        141
+      ],
+      [
+        "_exceptions.py",
+        148,
+        149
+      ],
+      [
+        "_constants.py",
+        3,
+        29
+      ]
+    ]
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10968,
+    "output_tokens": 41,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 1339,
+    "output_tokens": 41,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14325,
+    "output_tokens": 118,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 1650,
+    "output_tokens": 95,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14325,
+    "output_tokens": 113,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_exceptions.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 1650,
+    "output_tokens": 90,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "message",
+          "response",
+          "body"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "status-error-init",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_exceptions.py",
+        29,
+        48
+      ],
+      [
+        "_exceptions.py",
+        51,
+        58
+      ],
+      [
+        "_exceptions.py",
+        65,
+        83
+      ],
+      [
+        "_exceptions.py",
+        108,
+        109
+      ],
+      [
+        "_exceptions.py",
+        152,
+        153
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10968,
+    "output_tokens": 73,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 2601,
+    "output_tokens": 73,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ],
+      [
+        "_response.py",
+        666,
+        687
+      ],
+      [
+        "_response.py",
+        690,
+        706
+      ],
+      [
+        "_response.py",
+        709,
+        727
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14322,
+    "output_tokens": 156,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 3386,
+    "output_tokens": 157,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ],
+      [
+        "_response.py",
+        666,
+        687
+      ],
+      [
+        "_response.py",
+        690,
+        706
+      ],
+      [
+        "_response.py",
+        709,
+        727
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14322,
+    "output_tokens": 141,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 3386,
+    "output_tokens": 143,
+    "functions": [
+      {
+        "name": "__init__",
+        "parameters": [
+          "request_func"
+        ]
+      },
+      {
+        "name": "__enter__",
+        "parameters": []
+      },
+      {
+        "name": "__exit__",
+        "parameters": [
+          "exc_type",
+          "exc",
+          "exc_tb"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "context-manager-methods",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        410,
+        514
+      ],
+      [
+        "_response.py",
+        642,
+        663
+      ],
+      [
+        "_response.py",
+        666,
+        687
+      ],
+      [
+        "_response.py",
+        690,
+        706
+      ],
+      [
+        "_response.py",
+        709,
+        727
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 10967,
+    "output_tokens": 38,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-haiku-4-5",
+    "input_tokens": 4367,
+    "output_tokens": 38,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        814,
+        834
+      ],
+      [
+        "_response.py",
+        837,
+        857
+      ],
+      [
+        "_response.py",
+        860,
+        875
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 14318,
+    "output_tokens": 65,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-sonnet-5",
+    "input_tokens": 5653,
+    "output_tokens": 75,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        814,
+        834
+      ],
+      [
+        "_response.py",
+        837,
+        857
+      ],
+      [
+        "_response.py",
+        860,
+        875
+      ]
+    ]
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 14318,
+    "output_tokens": 51,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "full",
+    "retrieved_spans": []
+  },
+  {
+    "file_name": "_response.py",
+    "model_name": "claude-opus-5",
+    "input_tokens": 5653,
+    "output_tokens": 51,
+    "functions": [
+      {
+        "name": "extract_response_type",
+        "parameters": [
+          "typ"
+        ]
+      }
+    ],
+    "exceptions_raised": [],
+    "config_reads": [],
+    "task_id": "extract-response-type",
+    "context_mode": "retrieved",
+    "retrieved_spans": [
+      [
+        "_response.py",
+        1,
+        46
+      ],
+      [
+        "_response.py",
+        49,
+        298
+      ],
+      [
+        "_response.py",
+        814,
+        834
+      ],
+      [
+        "_response.py",
+        837,
+        857
+      ],
+      [
+        "_response.py",
+        860,
+        875
+      ]
+    ]
+  }
+]

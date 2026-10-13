@@ -1,11 +1,11 @@
-# C-4 s1 — findings from the first real runs
+# The first runs — what the models disagreed on, judged by eye
 
 ## TL;DR
 
 Compared `claude-haiku-4-5`, `claude-sonnet-5`, and `claude-opus-5`
 extracting structured data (functions, exceptions, config reads) from two
 real Anthropic SDK source files, judged by eye — no independent checker
-existed yet at this point (that's what s2 builds). Two real,
+existed yet at this point (that's what the AST scorer is for). Two real,
 model-attributable disagreements surfaced:
 
 - **Config reads on `_constants.py`**: haiku=0, sonnet=0, opus=10 — a
@@ -24,8 +24,8 @@ The same category of fix producing two different outcomes on the same
 model, in the same run, is the actual finding — not every gap is
 prompt-fixable, and chasing this one further with more prompt tuning
 risked manufacturing agreement instead of surfacing what was really
-happening. Settled with certainty in s2 via an independent, AST-based
-checker instead of by eye — see `s2-findings.md`. Both gaps recur there
+happening. Settled with certainty by the AST scorer instead of
+by eye — see `findings-scorer.md`. Both gaps recur there
 and both are confirmed real, not scorer artifacts — though getting to a
 trustworthy verdict on either one first required fixing several unrelated
 bugs in the checker itself.
@@ -87,6 +87,6 @@ that.
 
 Not chasing this further with prompt tuning — that risks manufacturing
 agreement instead of reporting the result that's actually there. The
-deterministic scorer (s2) is the real instrument for settling it: it will
+deterministic AST scorer is the real instrument for settling it: it will
 say with certainty whether haiku's 20 is wrong against the actual AST, not
 just conspicuously different from the other two models' answers.

@@ -1,4 +1,4 @@
-"""C-4 s1 — the extraction harness. (1 of however many files this becomes.)
+"""The extraction harness. (1 of however many files this becomes.)
 
 THE THESIS, kept in front of this file on purpose: at work, an
 extraction step checked its own work -- the same model that produced a
@@ -28,7 +28,7 @@ SPEC for this session:
      (API calls); scoring should be free to iterate on.
   5. One file, one model, one extraction is a single unit of work. The
      harness's job is running every (model, file) combination and
-     collecting them -- not judging any of them. Judging is s2 and s3.
+     collecting them -- not judging any of them. Judging is the scorer's job.
 
 WHAT'S GIVEN: corpus resolution (same idea as tools.py in react-agent),
 the model list, which files to start with, the results-file writer, and the
@@ -39,6 +39,7 @@ extraction function the loop calls.
 """
 
 import json
+import sys
 from pathlib import Path
 
 import anthropic
@@ -47,6 +48,9 @@ from dotenv import load_dotenv
 from langsmith import get_current_run_tree, traceable
 from langsmith.wrappers import wrap_anthropic
 from pydantic import BaseModel, Field
+
+from retrieve import build_store, retrieve
+from tasks import TASKS
 
 load_dotenv(override=True)
 client = wrap_anthropic(Anthropic())
@@ -65,7 +69,7 @@ CORPUS_ROOT = Path(anthropic.__file__).parent.resolve()
 TARGET_FILES = ["_exceptions.py", "_constants.py", "_response.py"]
 
 # Comparing within the Anthropic family, not across providers -- swapping
-# the model string is the point (per the cadence doc: "C-4 compares models
+# the model string is the point (per the cadence doc: "this project compares models
 # deliberately, so fluency swapping the model string is itself a prep goal").
 MODELS = ["claude-haiku-4-5", "claude-sonnet-5", "claude-opus-5"]
 
@@ -85,7 +89,7 @@ def _read_source(filename: str) -> str:
 #
 # Three categories, from the spec: functions, exceptions raised, config/env
 # values read. For each, what does a structured record actually need to
-# capture so that s2 can check it against the AST without ambiguity?
+# capture so that the scorer can check it against the AST without ambiguity?
 #
 #   - A function signature: name alone, or name + parameter names? What
 #     happens to a method's `self`?
@@ -132,6 +136,12 @@ class ExtractionRecord(BaseModel):
     functions: list[FunctionRecord]
     exceptions_raised: list[str]
     config_reads: list[str]
+    # Search comparison fields. The defaults describe the original runs: one exhaustive task,
+    # whole file, nothing retrieved.
+    task_id: str = "exhaustive"
+    context_mode: str = "full"  # "full" or "retrieved"
+    # (file, start_line, end_line) of every chunk the model was shown.
+    retrieved_spans: list[tuple[str, int, int]] = []
 
 
 # ---------------------------------------------------------------------------
@@ -191,7 +201,7 @@ invent an entry to avoid returning an empty list.
 #     the (model, file) pair, make the dashboard more useful once there are
 #     6 runs (3 models x 2 files) sitting in it side by side?
 #   - What do you need to return, besides the extracted record itself, for
-#     s4's cost-vs-fidelity report to be possible later? (Usage isn't
+#     the cost-vs-fidelity report to be possible later? (Usage isn't
 #     optional here the way it felt optional in a single-agent trace --
 #     this is the whole point of the harness.)
 # ---------------------------------------------------------------------------
@@ -227,6 +237,99 @@ def extract(model: str, filename: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# The search comparison. `python3 harness.py --search`
+#
+# Every task in tasks.py, asked two ways:
+#   full      -- the model sees all three corpus files, whole
+#   retrieved -- the model sees only the TOP_K chunks the retriever picked
+# Each record saves which chunks it was shown, so score.py can tell a miss
+# the retriever caused from a miss the model caused.
+# ---------------------------------------------------------------------------
+
+SEARCH_RESULTS_PATH = Path("results-search.json")
+
+QUESTION_SYSTEM = """You are a code-extraction agent answering a question
+about Python source code.
+
+The message contains source code, then a QUESTION. Each file or excerpt
+starts with a line `# file: <name>`. You may be shown whole files or only
+excerpts of them.
+
+Use only the code in this message. Do not answer from prior knowledge of
+this SDK, even if you are confident.
+
+Answer in three lists, filling only the ones the question asks about and
+leaving the others empty:
+
+1. functions: name and parameters (skip `self`). Only functions with a
+   literal `def` statement in the code shown.
+2. exceptions_raised: exception type names that appear in `raise`
+   statements.
+3. config_reads: every external configuration value referenced in the
+   file. This is file-level, not tied to any function: a module-level
+   constant assignment counts on its own whether or not any function in the
+   file uses it, and so does any environment variable read (os.environ.get,
+   os.getenv), wherever it appears.
+
+Report only items that answer the question. An empty list is a valid
+answer. Do not invent an entry to avoid returning an empty list.
+"""
+
+
+@traceable(name="answer")
+def answer(model: str, task: dict, context_mode: str, context_text: str, spans: list) -> dict:
+    run = get_current_run_tree()
+    if run:
+        run.name = f"answer {model} x {task['id']} ({context_mode})"
+
+    response = client.messages.parse(
+        model=model,
+        max_tokens=8000,
+        system=QUESTION_SYSTEM,
+        messages=[{"role": "user", "content": f"{context_text}\n\nQUESTION: {task['question']}"}],
+        output_format=ExtractionContent,
+    )
+
+    content = response.parsed_output
+    record = ExtractionRecord(
+        file_name=task["file"],
+        model_name=model,
+        input_tokens=response.usage.input_tokens,
+        output_tokens=response.usage.output_tokens,
+        functions=content.functions,
+        exceptions_raised=content.exceptions_raised,
+        config_reads=content.config_reads,
+        task_id=task["id"],
+        context_mode=context_mode,
+        retrieved_spans=spans,
+    )
+    return record.model_dump()
+
+
+def run_search() -> None:
+    sources = {f: _read_source(f) for f in TARGET_FILES}
+    full_text = "\n\n".join(f"# file: {f}\n{text}" for f, text in sources.items())
+    store = build_store(sources)  # embed every chunk once, reuse for every task
+
+    results = []
+    for task in TASKS:
+        # Retrieve once per task, so all three models see the same chunks.
+        kept = retrieve(store, task["question"])
+        kept_text = "\n\n".join(c["text"] for c in kept)
+        kept_spans = [(c["file"], c["start"], c["end"]) for c in kept]
+
+        for model in MODELS:
+            print(f"answering: {model} x {task['id']} (full)")
+            results.append(answer(model, task, "full", full_text, []))
+            print(f"answering: {model} x {task['id']} (retrieved)")
+            results.append(answer(model, task, "retrieved", kept_text, kept_spans))
+
+        # Save after every task, so a failed call late in the run keeps the rest.
+        SEARCH_RESULTS_PATH.write_text(json.dumps(results, indent=2))
+    print(f"\nWrote {len(results)} results to {SEARCH_RESULTS_PATH}")
+
+
+# ---------------------------------------------------------------------------
 # GIVEN — persist results. Mechanical, not the drill.
 # ---------------------------------------------------------------------------
 
@@ -252,4 +355,7 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    if "--search" in sys.argv:
+        run_search()
+    else:
+        run()

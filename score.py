@@ -1,11 +1,11 @@
-"""C-4 s2 — the deterministic scorer. (1 of however many files this becomes;
+"""The deterministic scorer. (1 of however many files this becomes;
 functions only for now, exceptions and config_reads follow once this works.)
 
 THE THESIS, still in front of this file: at work, an extraction step
 checked its own work -- the same model marked its own checklist. This file
 is the independent, source-anchored check that replaces that self-check.
 No LLM in this file, anywhere. If a check here needs a model to resolve,
-it isn't a deterministic check -- it belongs in s3.
+it isn't a deterministic check -- it belongs in an LLM-judge layer.
 
 SPEC for this session (functions only):
 
@@ -29,9 +29,12 @@ compare step that turns two sets into matched/fabricated/missed.
 
 import ast
 import json
+import sys
+from collections import defaultdict
 from pathlib import Path
 
 from harness import _read_source
+from tasks import TASKS
 
 RESULTS_PATH = Path("results.json")
 
@@ -72,37 +75,36 @@ def load_results() -> list[dict]:
 # shaped method would collapse into one set entry. Acceptable for this
 # exercise's scope; a production checker would need qualified names to
 # resolve it safely.
-def real_functions(filename: str) -> set:
-    source_text = _read_source(filename)
+def real_functions(source_text: str) -> dict:
+    """{item: [line numbers where it appears]}. The search comparison uses the lines."""
     tree = ast.parse(source_text)
-    found = set()
+    found = defaultdict(list)  # a dict where every new key starts as []
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            found.add(
-                (
-                    node.name,
-                    tuple(
-                        a.arg
-                        for a in node.args.args + node.args.kwonlyargs
-                        if a.arg != "self"
-                    )
-                    + ((node.args.vararg.arg,) if node.args.vararg else ())
-                    + ((node.args.kwarg.arg,) if node.args.kwarg else ()),
+            key = (
+                node.name,
+                tuple(
+                    a.arg
+                    for a in node.args.args + node.args.kwonlyargs
+                    if a.arg != "self"
                 )
+                + ((node.args.vararg.arg,) if node.args.vararg else ())
+                + ((node.args.kwarg.arg,) if node.args.kwarg else ()),
             )
-    return found
+            found[key].append(node.lineno)
+    return dict(found)
 
 
-def real_exceptions(filename: str) -> set:
-    source_text = _read_source(filename)
+def real_exceptions(source_text: str) -> dict:
+    """{item: [line numbers where it appears]}. The search comparison uses the lines."""
     tree = ast.parse(source_text)
-    found = set()
+    found = defaultdict(list)  # a dict where every new key starts as []
     for node in ast.walk(tree):
         if isinstance(node, ast.Raise):
             name = _exception_name(node.exc)
             if name is not None:
-                found.add(name)
-    return found
+                found[name].append(node.lineno)
+    return dict(found)
 
 
 def _exception_name(exc) -> str | None:
@@ -119,10 +121,10 @@ def _exception_name(exc) -> str | None:
             None
 
 
-def real_configs(filename: str) -> set:
-    source_text = _read_source(filename)
+def real_configs(source_text: str) -> dict:
+    """{item: [line numbers where it appears]}. The search comparison uses the lines."""
     tree = ast.parse(source_text)
-    found = set()
+    found = defaultdict(list)  # a dict where every new key starts as []
     for node in tree.body:
         if isinstance(node, ast.Assign):
             if (
@@ -135,14 +137,14 @@ def real_configs(filename: str) -> set:
                 if isinstance(target, ast.Name) and not (
                     target.id.startswith("__") and target.id.endswith("__")
                 ):
-                    found.add(target.id)
+                    found[target.id].append(node.lineno)
 
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             name = _config_name(node)
             if name is not None:
-                found.add(name)
-    return found
+                found[name].append(node.lineno)
+    return dict(found)
 
 
 def _config_name(node) -> str | None:
@@ -174,7 +176,7 @@ def _config_name(node) -> str | None:
 
 
 def score_functions(record: dict) -> dict:
-    actual = real_functions(record["file_name"])
+    actual = set(real_functions(_read_source(record["file_name"])))  # just the items
     claimed = {(f["name"], tuple(f["parameters"])) for f in record["functions"]}
     return {
         "matched": claimed & actual,
@@ -184,7 +186,7 @@ def score_functions(record: dict) -> dict:
 
 
 def score_exceptions(record: dict) -> dict:
-    actual = real_exceptions(record["file_name"])
+    actual = set(real_exceptions(_read_source(record["file_name"])))  # just the items
     claimed = {e for e in record["exceptions_raised"]}
     return {
         "matched": claimed & actual,
@@ -194,13 +196,140 @@ def score_exceptions(record: dict) -> dict:
 
 
 def score_configs(record: dict) -> dict:
-    actual = real_configs(record["file_name"])
+    actual = set(real_configs(_read_source(record["file_name"])))  # just the items
     claimed = {e for e in record["config_reads"]}
     return {
         "matched": claimed & actual,
         "fabricated": claimed - actual,
         "missed": actual - claimed,
     }
+
+
+# ---------------------------------------------------------------------------
+# The search comparison — scoring it.
+#
+# With retrieval, a miss has two possible causes. Either the item was never
+# in the chunks the retriever picked (the model had no chance), or it was
+# there and the model still missed it. Every record saves the line spans of
+# the chunks it was shown, and every real item keeps the lines where it
+# appears, so telling the two apart is a line-number check.
+# ---------------------------------------------------------------------------
+
+SEARCH_RESULTS_PATH = Path("results-search.json")
+
+
+def all_items(source_text: str) -> dict:
+    """Every real item in a file, tagged with its category, with its lines."""
+    items = {}
+    for item, lines in real_functions(source_text).items():
+        items[("function", item)] = lines
+    for item, lines in real_exceptions(source_text).items():
+        items[("exception", item)] = lines
+    for item, lines in real_configs(source_text).items():
+        items[("config", item)] = lines
+    return items
+
+
+def task_truth(task: dict) -> dict:
+    """The real answer to one task: {(category, item): [lines]}, from the AST."""
+    source_text = _read_source(task["file"])
+    items = all_items(source_text)
+    if task["type"] == "exhaustive":
+        return items
+
+    # Line spans of the top-level classes/functions the answer must sit in.
+    spans = []
+    for node in ast.parse(source_text).body:
+        if getattr(node, "name", None) in task.get("within", []):
+            spans.append((node.lineno, node.end_lineno))
+
+    truth = {}
+    for (category, item), lines in items.items():
+        if category != task["category"]:
+            continue
+        if spans:
+            lines = [n for n in lines if any(s <= n <= e for s, e in spans)]
+        if "name_contains" in task and not any(w in item for w in task["name_contains"]):
+            continue
+        if lines:
+            truth[(category, item)] = lines
+    return truth
+
+
+def claimed_items(record: dict, category: str | None) -> set:
+    """What the model said, in the same (category, item) shape as the truth."""
+    claimed = set()
+    if category in (None, "function"):
+        for f in record["functions"]:
+            claimed.add(("function", (f["name"], tuple(f["parameters"]))))
+    if category in (None, "exception"):
+        for e in record["exceptions_raised"]:
+            claimed.add(("exception", e))
+    if category in (None, "config"):
+        for c in record["config_reads"]:
+            claimed.add(("config", c))
+    return claimed
+
+
+def was_shown(lines: list[int], filename: str, spans: list) -> bool:
+    """Was any line of this item inside a chunk the model was shown?"""
+    return any(f == filename and s <= n <= e for n in lines for f, s, e in spans)
+
+
+def run_search() -> None:
+    tasks = {t["id"]: t for t in TASKS}
+    # One row per (model, context mode, task type), summed across tasks.
+    rows = defaultdict(lambda: defaultdict(float))
+
+    print(f"{'model':18} {'mode':9} {'task':24} shown  match  fab  miss")
+    for record in json.loads(SEARCH_RESULTS_PATH.read_text()):
+        task = tasks[record["task_id"]]
+        truth = task_truth(task)
+        claimed = claimed_items(record, task["category"])
+
+        if record["context_mode"] == "full":
+            shown = set(truth)  # the model saw every file whole
+        else:
+            spans = record["retrieved_spans"]
+            shown = {i for i, lines in truth.items() if was_shown(lines, task["file"], spans)}
+
+        matched = claimed & set(truth)
+        print(
+            f"{record['model_name']:18} {record['context_mode']:9} {task['id']:24} "
+            f"{len(shown):2}/{len(truth):<2} {len(matched):5} "
+            f"{len(claimed - set(truth)):4} {len(set(truth) - claimed):5}"
+        )
+
+        r = rows[(record["model_name"], record["context_mode"], task["type"])]
+        r["truth"] += len(truth)
+        r["shown"] += len(shown)
+        r["matched"] += len(matched)
+        r["matched_shown"] += len(matched & shown)
+        r["fabricated"] += len(claimed - set(truth))
+        r["cost"] += _run_cost(
+            record["model_name"], record["input_tokens"], record["output_tokens"]
+        )
+        for f, _, _ in record["retrieved_spans"]:
+            r["chunks"] += 1
+            r["chunks_right_file"] += f == task["file"]
+
+    print(
+        f"\n{'model':18} {'mode':9} {'task type':10} {'retr.recall':>11} "
+        f"{'model|shown':>11} {'precision':>9} {'recall':>6} {'right file':>10} {'cost':>7}"
+    )
+    for (model, mode, task_type), r in rows.items():
+        claimed_total = r["matched"] + r["fabricated"]
+        precision = r["matched"] / claimed_total if claimed_total else 1.0
+        right_file = f"{r['chunks_right_file'] / r['chunks']:.0%}" if r["chunks"] else "-"
+        print(
+            f"{model:18} {mode:9} {task_type:10} "
+            f"{r['shown'] / r['truth']:11.0%} "  # retrieval recall
+            f"{r['matched_shown'] / r['shown']:11.0%} "  # model recall, given what it was shown
+            f"{precision:9.0%} "
+            f"{r['matched'] / r['truth']:6.0%} "  # end-to-end recall
+            f"{right_file:>10} "  # retrieval precision: chunks from the target file
+            f"${r['cost']:6.3f}"
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -246,4 +375,7 @@ def _run_cost(model, input_tokens, output_tokens) -> float | None:
 
 
 if __name__ == "__main__":
-    run()
+    if "--search" in sys.argv:
+        run_search()
+    else:
+        run()

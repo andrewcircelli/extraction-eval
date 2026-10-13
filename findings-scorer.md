@@ -1,4 +1,4 @@
-# C-4 s2 — findings from the deterministic scorer
+# The AST scorer — findings from the deterministic checker
 
 ## TL;DR
 
@@ -25,15 +25,15 @@ existence from textual proximity rather than the actual `def`/`raise`
 relationship, and missing roughly a third of real functions on the
 largest file in clusters, not scattered randomly. Not a prompting gap:
 the same category of "be more literal" fix already failed to move haiku
-on this exact kind of error once, in s1.
+on this exact kind of error once, in the first runs.
 
 ## Background
 
-s1 could only say haiku's function count on `_exceptions.py` (20) looked
+The first runs could only say haiku's function count on `_exceptions.py` (20) looked
 suspiciously different from sonnet and opus (5 each) — same category of fix
 that resolved the config-reads gap (be more literal, don't infer) had zero
-effect on haiku here, which looked like a real, not-prompt-fixable gap. s2
-builds the independent AST-based checker to settle it with certainty instead
+effect on haiku here, which looked like a real, not-prompt-fixable gap. This
+session builds the independent AST-based checker to settle it with certainty instead
 of by eye. Getting there required fixing two bugs first — one in the
 extraction schema, one in the scorer's own ground truth — before the numbers
 could be trusted at all.
@@ -150,7 +150,7 @@ Once both were fixed, the result is unambiguous: sonnet and opus are
 verifiably correct on this file's functions, and haiku's single error is
 real, confirmed against the source, and not explained by the first (or
 second) plausible story — which is a more useful and more honest result
-than s1's "haiku's number looks off" could ever have been on its own.
+than the first runs' "haiku's number looks off" could ever have been on its own.
 
 Scope at that point: functions only, one file. The sections below extend the
 same scorer to `exceptions_raised` and `config_reads`, across the full
@@ -198,10 +198,10 @@ skipping any dunder-named target (`__all__`, and by the same rule
 instead of accumulating a special case per file.
 
 **The finding underneath the bugs, once both were fixed:** `_constants.py`
-reproduces s1's original result exactly, now with certainty instead of by
+reproduces the first runs' result exactly, now with certainty instead of by
 eye — sonnet and opus both match all 10 real constants precisely; haiku's
 `config_reads` claim for this file is still empty. That's the same haiku=0
-gap s1 found before any of this session's fixes existed, unmoved by every
+gap the first runs found before any of this session's fixes existed, unmoved by every
 intervening prompt and schema change. `_response.py` and `_exceptions.py`
 both have zero real config reads, and all three models correctly reported
 empty sets for both — independently verified by checking `real_configs()`'s

@@ -1,8 +1,8 @@
-# C-4 s4 — cost vs. fidelity across the corpus
+# The cost comparison — cost vs. fidelity across the corpus
 
 ## TL;DR
 
-Combined s2's verified accuracy numbers with real per-call token cost
+Combined the AST scorer's verified accuracy numbers with real per-call token cost
 (`ExtractionRecord` already captured `input_tokens`/`output_tokens`; this
 session just priced them against Anthropic's live rate table and summed
 by model). One clear recommendation falls out:
@@ -21,7 +21,7 @@ output rate is 2.5x sonnet's, so the conciseness doesn't close the gap.
 On this corpus, there's no accuracy reason to pick opus over sonnet.
 Haiku is by far the cheapest per correct match, but that's because it's
 cheap absolutely, not because it's efficient — it misses over a third of
-real functions on the largest file and still fabricates, which s2 already
+real functions on the largest file and still fabricates, which the AST scorer already
 established isn't a prompting gap. Cheapest-per-match is not the same
 question as "acceptable to deploy."
 
@@ -47,7 +47,7 @@ Per-model totals, summed across all 9 (model × file) extraction calls in
 | sonnet | 16,341 | 5,481 | $0.0875 |
 | opus   | 16,341 | 3,059 | $0.1582 |
 
-Fidelity numbers (precision/recall, matched counts) are s2's, unchanged —
+Fidelity numbers (precision/recall, matched counts) are the AST scorer's, unchanged —
 this session didn't re-derive them, just joined them to cost by model
 name.
 
@@ -65,10 +65,10 @@ it's the bigger model," but "opus and sonnet are indistinguishable on
 this task, so cost should decide it."
 
 Haiku's cost-per-match number looks best in isolation and is the reason
-to distrust a single collapsed metric — s1 and s2 already spent a lot of
+to distrust a single collapsed metric — the first runs and the AST scorer already spent a lot of
 effort establishing that haiku's errors are real, confirmed by hand
 against source, and not fixable by more prompting. A report that led with
 cost-per-match alone would have recommended the model already shown to be
 the least reliable one in the corpus. Cost and fidelity have to be read
-together, not compressed into one score — same principle as s1's original
+together, not compressed into one score — same principle as the first runs' original
 complaint about a single aggregate number hiding which model did what.
